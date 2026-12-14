@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIEL-越南BGA-AOI数据</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234A8A88'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --bg-soft: #F3EFE8;
+    --card: #FFFFFF;
+    --ink: #2B3336;
+    --ink-2: #5C676B;
+    --ink-3: #8D989C;
+    --line: #E8E2D9;
+    --teal: #4A8A88;
+    --teal-soft: #E3EDEC;
+    --teal-deep: #356B69;
+    --amber: #C98B3F;
+    --amber-soft: #FBF0DF;
+    --shadow: 0 1px 2px rgba(43,51,54,.04), 0 8px 24px rgba(43,51,54,.06);
+    --shadow-lift: 0 2px 4px rgba(43,51,54,.06), 0 14px 34px rgba(43,51,54,.10);
+    --r: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC",
+                 "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 72px;
+  }
+
+  .halo {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(900px 420px at 12% -8%, rgba(74,138,136,.13), transparent 60%),
+      radial-gradient(760px 380px at 92% 2%, rgba(201,139,63,.10), transparent 62%);
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  /* 顶部 */
+  header {
+    display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap;
+    padding: 72px 0 0;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .14em;
+    color: var(--teal-deep); background: var(--teal-soft);
+    padding: 6px 13px; border-radius: 999px; font-weight: 600;
+  }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1);} 50% { opacity: .45; transform: scale(.8);} }
+
+  h1 {
+    margin-top: 20px; font-size: clamp(32px, 4.8vw, 48px); font-weight: 700;
+    letter-spacing: -.02em; color: var(--ink); line-height: 1.2;
+  }
+  h1 em { font-style: normal; color: var(--teal-deep); }
+  .sub { margin-top: 14px; color: var(--ink-2); font-size: 15px; max-width: 60ch; }
+
+  .clock { margin-left: auto; text-align: right; padding-bottom: 4px; }
+  .clock .big {
+    font-size: 30px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1;
+    font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .clock .big small {
+    font-size: 12.5px; font-weight: 600; color: var(--teal-deep); letter-spacing: .06em;
+    margin-right: 10px; vertical-align: 3px;
+  }
+  .clock .small {
+    margin-top: 9px; font-size: 12.5px; color: var(--ink-3); letter-spacing: .02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 区块标题 */
+  .toolbar {
+    display: flex; align-items: center; gap: 12px;
+    margin: 60px 0 22px;
+  }
+  .toolbar::before {
+    content: ""; width: 4px; height: 17px; border-radius: 2px; background: var(--teal);
+  }
+  .toolbar h2 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+  .toolbar h2 span { color: var(--ink-3); font-weight: 500; font-size: 14px; margin-left: 10px; }
+  .toolbar::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* 入口卡片：等宽两行（第一行 3 张、第二行 2 张居中），间距统一 */
+  .boards {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 22px;
+  }
+  .board {
+    flex: 0 0 calc((100% - 44px) / 3);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 26px 28px; min-height: 132px;
+    box-shadow: var(--shadow);
+    color: inherit; text-decoration: none;
+    opacity: 0; transform: translateY(14px);
+    animation: rise .6s cubic-bezier(.2,.8,.2,1) forwards;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s, border-color .28s;
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .board:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: #DCD3C6; }
+  .board::after {
+    content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%;
+    background: linear-gradient(90deg, var(--teal), rgba(74,138,136,.2));
+  }
+  .board.alt::after { background: linear-gradient(90deg, var(--amber), rgba(201,139,63,.2)); }
+
+  .b-line { display: flex; align-items: flex-start; gap: 11px; }
+  .mark {
+    width: 8px; height: 8px; border-radius: 2px; flex: none; margin-top: 10px;
+    background: var(--teal); transition: transform .28s;
+  }
+  .board.alt .mark { background: var(--amber); }
+  .board:hover .mark { transform: scale(1.3); }
+
+  .b-name {
+    font-size: 18px; font-weight: 650; letter-spacing: -.01em; line-height: 1.5;
+  }
+  .go {
+    margin-left: auto; flex: none; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 13px;
+    background: var(--bg-soft); color: var(--ink-3);
+    opacity: 0; transition: opacity .28s, background .28s, color .28s, transform .28s;
+  }
+  .board:hover .go { opacity: 1; background: var(--teal); color: #fff; transform: translate(2px, -2px); }
+  .board.alt:hover .go { background: var(--amber); }
+
+  .b-desc {
+    margin-top: 12px; padding-left: 19px; font-size: 13px; color: var(--ink-3); line-height: 1.65;
+  }
+
+  footer { margin-top: 56px; font-size: 12.5px; color: var(--ink-3); line-height: 1.8; }
+  footer b { color: var(--ink-2); font-weight: 600; }
+
+  @media (max-width: 1000px) {
+    .board { flex: 0 0 calc((100% - 22px) / 2); }
+    .clock { margin-left: 0; text-align: left; width: 100%; margin-top: 8px; }
+    header { padding-top: 52px; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 0 20px; }
+    header { padding-top: 40px; }
+    .boards { gap: 14px; }
+    .board { flex: 0 0 100%; min-height: 0; padding: 22px 22px 24px; }
+    .b-name { font-size: 16.5px; }
+    .b-desc { margin-top: 9px; }
+    .clock .big { font-size: 25px; }
+    .toolbar { margin-top: 42px; }
+  }
+</style>
+</head>
+<body>
+<div class="halo"></div>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow"><span class="dot"></span>越南 · BGA · AOI 数据</div>
+      <h1>BIEL-越南<em>BGA-AOI</em>数据</h1>
+      <div class="sub">AOI 数据趋势看板入口，点击任意卡片进入对应看板。</div>
+    </div>
+    <div class="clock">
+      <div class="big"><small>越南</small><span id="vnTime">--:--:--</span></div>
+      <div class="small"><span id="vnDate">----</span> · 北京 <span id="cnTime">--:--:--</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <h2>数据看板<span id="cnt"></span></h2>
+  </div>
+
+  <div class="boards" id="boards"></div>
+
+  <footer>
+    共 <b id="total"></b> 个看板 · 链接在新标签页中打开
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   看板清单：按顺序排列。要增删卡片，直接改这里即可。
+   字段：name 名称 | url 网址 | desc 说明 | alt 是否用琥珀色强调
+   ============================================================ */
+const BOARDS = [
+  {
+    name: "过杀数据趋势",
+    url: "https://a7561fdfcd305951e.app.workbuddy.host/?sharecode=ZDFX7DOTIU",
+    desc: "AOI 过杀数据 · 分类趋势看板"
+  },
+  {
+    name: "过程漏检趋势",
+    url: "https://a041de63e4c45bc28.app.workbuddy.host/?sharecode=634CC5QTDB",
+    desc: "AOI 可检项漏检率趋势"
+  },
+  {
+    name: "良率趋势",
+    url: "https://a7f2eee2a462a1d2c.app.workbuddy.host/?sharecode=4BGP5XLFKW",
+    desc: "BIEL-AOI 良率趋势"
+  },
+  {
+    name: "批通数据趋势",
+    url: "https://a7ab1a0b6cfb717a5.app.workbuddy.link/?sharecode=2JG3P5ZULV",
+    desc: "BIEL-OQC · AOI 批通数据趋势"
+  },
+  {
+    name: "AOI各机台程序漏检率",
+    url: "https://acd2df69980bfa02b.app.workbuddy.host/?sharecode=7CASUYJGEH",
+    desc: "AOI 不良率统计 · 机台型号明细",
+    alt: true
+  },
+  {
+    name: "AOI相关文件",
+    url: "https://a980ea3d9818367c5.app.workbuddy.host/?sharecode=CQUDP5H6XN",
+    desc: "AOI 相关文件 · 预览与下载"
+  }
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+document.getElementById("boards").innerHTML = BOARDS.map(b => `
+  <a class="board ${b.alt ? 'alt' : ''}" href="${esc(b.url)}" target="_blank" rel="noopener">
+    <span class="b-line">
+      <span class="mark"></span>
+      <span class="b-name">${esc(b.name)}</span>
+      <span class="go">↗</span>
+    </span>
+    <span class="b-desc">${esc(b.desc)}</span>
+  </a>`).join("");
+document.getElementById("cnt").textContent = "共 " + BOARDS.length + " 个";
+document.getElementById("total").textContent = BOARDS.length;
+
+document.querySelectorAll(".board").forEach((el, i) => {
+  el.style.animationDelay = i * 70 + "ms";
+});
+
+/* 时钟 */
+function tick() {
+  const now = new Date();
+  const t = tz => new Intl.DateTimeFormat("zh-CN", {timeZone: tz, hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit"}).format(now);
+  const d = tz => {
+    const f = new Intl.DateTimeFormat("zh-CN", {timeZone: tz, month: "2-digit", day: "2-digit", weekday: "short"});
+    return f.format(now).replace(/(周.)$/, " $1");
+  };
+  document.getElementById("vnTime").textContent = t("Asia/Ho_Chi_Minh");
+  document.getElementById("vnDate").textContent = d("Asia/Ho_Chi_Minh");
+  document.getElementById("cnTime").textContent = t("Asia/Shanghai");
+}
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
