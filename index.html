@@ -144,6 +144,38 @@
   footer { margin-top: 56px; font-size: 12.5px; color: var(--ink-3); line-height: 1.8; }
   footer b { color: var(--ink-2); font-weight: 600; }
 
+  /* 页头右下角提示 */
+  .hint {
+    position: relative;
+    display: flex; align-items: center; gap: 11px;
+    width: fit-content; max-width: 100%;
+    margin: 26px 0 0 auto; padding: 12px 12px 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow);
+    font-size: 12.5px; color: var(--ink-2); line-height: 1.6;
+    animation: hintIn .6s .45s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes hintIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .hint::before {
+    content: ""; position: absolute; left: 0; top: 15px; bottom: 15px; width: 3px;
+    border-radius: 2px; background: var(--teal);
+  }
+  .hint-ico {
+    width: 26px; height: 26px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; font-size: 14px; line-height: 1;
+    background: var(--teal-soft); color: var(--teal-deep);
+  }
+  .hint-txt b { color: var(--ink); font-weight: 650; }
+  .hint-x {
+    flex: none; width: 22px; height: 22px; margin-left: auto; border: 0; border-radius: 50%;
+    background: transparent; color: var(--ink-3); font-size: 15px; line-height: 1; cursor: pointer;
+    display: grid; place-items: center; transition: background .2s, color .2s;
+  }
+  .hint-x:hover { background: var(--bg-soft); color: var(--ink); }
+  .hint.hide { display: none; }
+  .hint + .toolbar { margin-top: 38px; }
+
   @media (max-width: 1000px) {
     .board { flex: 0 0 calc((100% - 22px) / 2); }
     .clock { margin-left: 0; text-align: left; width: 100%; margin-top: 8px; }
@@ -158,6 +190,8 @@
     .b-desc { margin-top: 9px; }
     .clock .big { font-size: 25px; }
     .toolbar { margin-top: 42px; }
+    .hint { width: 100%; margin: 18px 0 0; padding: 11px 10px 11px 15px; }
+    .hint + .toolbar { margin-top: 30px; }
   }
 </style>
 </head>
@@ -176,6 +210,12 @@
       <div class="small"><span id="vnDate">----</span> · 北京 <span id="cnTime">--:--:--</span></div>
     </div>
   </header>
+
+  <aside class="hint" id="hint" role="note">
+    <span class="hint-ico" aria-hidden="true">↻</span>
+    <span class="hint-txt"><b>首次打开报错？</b>刷新页面即可恢复。</span>
+    <button class="hint-x" id="hintX" type="button" aria-label="关闭提示">×</button>
+  </aside>
 
   <div class="toolbar">
     <h2>数据看板<span id="cnt"></span></h2>
@@ -258,6 +298,16 @@ function tick() {
   document.getElementById("cnTime").textContent = t("Asia/Shanghai");
 }
 tick(); setInterval(tick, 1000);
+
+/* 右下角提示：点了关闭后本次会话不再出现，刷新页面仍可再次提示 */
+(function () {
+  const hint = document.getElementById("hint");
+  try { if (sessionStorage.getItem("hintClosed") === "1") hint.classList.add("hide"); } catch (e) {}
+  document.getElementById("hintX").addEventListener("click", () => {
+    hint.classList.add("hide");
+    try { sessionStorage.setItem("hintClosed", "1"); } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>
